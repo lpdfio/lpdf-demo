@@ -55,7 +55,7 @@ class Demo {
             // No XML supplied — build a sample document with the L builder.
             var generated = ZonedDateTime.now(ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm"));
 
-            var doc = L.document(new DocumentAttr().size("letter"), List.of(
+            var doc = L.document(new DocumentAttr().size("Letter"), List.of(
                 L.section(NoAttr, List.of(
                     L.layout(new LayoutAttr().margin("40pt"), List.of(
                         L.column(new ColumnAttr().gap("16pt"), List.of(

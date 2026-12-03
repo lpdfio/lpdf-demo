@@ -49,7 +49,7 @@ else:
     # No XML supplied — build a sample document with the L builder.
     generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M") + " UTC"
 
-    doc = L.document(DocumentAttr(size="letter"), [
+    doc = L.document(DocumentAttr(size="Letter"), [
         L.section(NoAttr, [
             L.layout(LayoutAttr(margin="40pt"), [
                 L.column(ColumnAttr(gap="16pt"), [
