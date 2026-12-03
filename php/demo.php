@@ -49,7 +49,7 @@ if (isset($argv[2])) {
     // No XML supplied — build a sample document with the L builder.
     $generated = (new DateTimeImmutable('now', new DateTimeZone('UTC')))->format('Y-m-d H:i') . ' UTC';
 
-    $doc = L::document(new DocumentAttr(size: 'letter'), [
+    $doc = L::document(new DocumentAttr(size: 'Letter'), [
         L::section(NoAttr, [
             L::layout(new LayoutAttr(margin: '40pt'), [
                 L::column(new ColumnAttr(gap: '16pt'), [

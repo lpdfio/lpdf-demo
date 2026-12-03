@@ -13,7 +13,7 @@
       <color name="rule"        value="#c8d6ee" />
     </colors>
   </tokens>
-  <document size="letter">
+  <document size="Letter">
     <meta title="Resume — Jane Doe" author="Jane Doe" />
     <section>
       <layout margin="0pt 18pt 0pt 0pt">

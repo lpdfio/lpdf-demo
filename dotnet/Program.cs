@@ -33,7 +33,7 @@ if (args.Length > 0)
 else
 {
     // No XML supplied — build a sample document with the L builder.
-    var doc = L.Document(new() { Size = "letter" }, [
+    var doc = L.Document(new() { Size = "Letter" }, [
         L.Section(L.NoAttr, [
             L.Layout(new() { Margin = "40pt" }, [
                 L.Column(new() { Gap = "16pt" }, [

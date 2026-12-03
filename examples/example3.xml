@@ -14,7 +14,7 @@
       <color name="accent"      value="#e8f0fc" />
     </colors>
   </tokens>
-  <document size="letter">
+  <document size="Letter">
     <meta title="Invoice #1042" author="Acme Corp" subject="Invoice" />
     <section background="surface">
       <layout margin="40pt">

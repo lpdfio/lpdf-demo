@@ -39,7 +39,7 @@ const { L, NoAttr } = require('@lpdfio/lpdf');
   } else {
     // No XML supplied — build a sample document with the L builder.
     const now = new Date().toISOString().slice(0, 16).replace('T', ' ');
-    const doc = L.document({ size: 'letter' }, [
+    const doc = L.document({ size: 'Letter' }, [
       L.section(NoAttr, [
         L.layout({ margin: '40pt' }, [
           L.column({ gap: '16pt' }, [
