@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 #
-# Builds a demo's Docker image and renders with it what the demo's README tells a reader to render: the three
-# examples, and the sample the demo builds itself. It fails when the image doesn't build, when the demo exits with an
-# error, and when what it wrote is not a PDF.
+# Builds a demo's Docker image and renders with it what a reader is told to render: the three examples and the sample
+# the demo builds itself, as its README shows, and that sample to a path given as the only argument, as the demo's
+# header shows. It fails when the image doesn't build, when the demo exits with an error, and when what it wrote is
+# not a PDF.
 #
 # Run from the repo root, as the CI does:
 #   .github/render-demo.sh <node|php|python|dotnet|java>
@@ -45,3 +46,8 @@ done
 mkdir "$out/builder"
 docker run --rm -v "$out/builder:/examples" "$image"
 check_pdf "$out/builder/output.pdf"
+
+# One argument: the same sample, written to the path the argument gives.
+mkdir "$out/one"
+docker run --rm -v "$out/one:/out" "$image" /out/output.pdf
+check_pdf "$out/one/output.pdf"

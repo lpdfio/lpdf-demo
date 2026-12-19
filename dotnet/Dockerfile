@@ -18,7 +18,7 @@ COPY examples/ /examples/
 
 # Usage (from the repo root):
 #   docker build -f dotnet/Dockerfile -t lpdf-dotnet-demo .
-#   docker run --rm lpdf-dotnet-demo
+#   docker run --rm -v ./out:/out lpdf-dotnet-demo /out/output.pdf
 
 
 ENTRYPOINT ["dotnet", "LpdfDemo.dll"]

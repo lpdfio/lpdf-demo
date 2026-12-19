@@ -1,17 +1,16 @@
 /**
  * lpdf-node-demo
  *
- * Install and run:
+ * Install and run, from node/:
  *   npm install
- *   node demo.js [input.xml] [output.pdf]
- *
- * Defaults: built-in sample document → ../examples/output.pdf
- *   Pass an XML path to render your own document instead.
+ *   node demo.js                        → built-in sample document → ../examples/output.pdf
+ *   node demo.js output.pdf             → built-in sample document → output.pdf
+ *   node demo.js input.xml output.pdf   → your XML document → output.pdf
  *
  * Docker (from the repo root):
  *   docker build -f node/Dockerfile -t lpdf-node-demo .
- *   docker run --rm lpdf-node-demo
- *   docker run --rm -v ./my.xml:/data/input.xml:ro lpdf-node-demo /data/input.xml /examples/result.pdf
+ *   docker run --rm -v ./out:/out lpdf-node-demo /out/output.pdf
+ *   docker run --rm -v ./my.xml:/data/input.xml:ro -v ./out:/out lpdf-node-demo /data/input.xml /out/result.pdf
  */
 
 'use strict';
@@ -21,10 +20,6 @@ const { resolve } = require('node:path');
 const { L, NoAttr } = require('@lpdfio/lpdf');
 
 (async () => {
-  // Arg contract:
-  //   node demo.js                      → L builder → ../examples/output.pdf
-  //   node demo.js output.pdf            → L builder → output.pdf
-  //   node demo.js input.xml output.pdf  → render XML → output.pdf
   const args = process.argv.slice(2);
   const outputPath = args[1] ? resolve(args[1]) : (args[0] ? resolve(args[0]) : resolve(__dirname, '..', 'examples', 'output.pdf'));
 
@@ -57,8 +52,8 @@ const { L, NoAttr } = require('@lpdfio/lpdf');
 
             L.text(NoAttr, [
               'Pass ',
-              L.span({ bold: true }, ['path/to/doc.xml']),
-              ' as the first argument to render your own XML document.',
+              L.span({ bold: true }, ['path/to/doc.xml path/to/result.pdf']),
+              ' as arguments to render your own XML document.',
             ]),
           ]),
         ]),

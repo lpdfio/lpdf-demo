@@ -18,7 +18,7 @@ COPY examples/ /examples/
 
 # Usage (from the repo root):
 #   docker build -f java/Dockerfile -t lpdf-java-demo .
-#   docker run --rm lpdf-java-demo
+#   docker run --rm -v ./out:/out lpdf-java-demo /out/output.pdf
 
 
 ENTRYPOINT ["java", "-jar", "lpdf-java-demo.jar"]
