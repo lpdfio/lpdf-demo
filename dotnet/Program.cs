@@ -1,10 +1,9 @@
 // lpdf-dotnet-demo
 //
-// Install and run:
-//   dotnet run -- [input.xml] [output.pdf]
-//
-// Defaults: built-in sample document → ../examples/output.pdf
-//   Pass an XML path and an output path to render your own document instead.
+// Install and run, from dotnet/:
+//   dotnet run                             → built-in sample document → ../examples/output.pdf
+//   dotnet run -- output.pdf               → built-in sample document → output.pdf
+//   dotnet run -- input.xml output.pdf     → your XML document → output.pdf
 //
 // Docker (from the repo root):
 //   docker build -f dotnet/Dockerfile -t lpdf-dotnet-demo .
@@ -18,10 +17,6 @@ var projectDir = AppContext.BaseDirectory;
 while (!File.Exists(Path.Combine(projectDir, "LpdfDemo.csproj")) && Directory.GetParent(projectDir) is { } parent)
     projectDir = parent.FullName;
 
-// Arg contract:
-//   dotnet run                             → L builder → ../examples/output.pdf
-//   dotnet run -- output.pdf               → L builder → output.pdf
-//   dotnet run -- input.xml output.pdf     → render XML → output.pdf
 var outputPath = args.Length > 1 ? args[1]
     : args.Length > 0 ? args[0]
     : Path.GetFullPath(Path.Combine(projectDir, "..", "examples", "output.pdf"));

@@ -1,17 +1,16 @@
 """
 lpdf-python-demo
 
-Install and run:
+Install and run, from python/:
     pip install -r requirements.txt
-    python demo.py [input.xml] [output.pdf]
-
-Defaults: built-in sample document → ../examples/output.pdf
-    Pass an XML path to render your own document instead.
+    python demo.py                        → built-in sample document → ../examples/output.pdf
+    python demo.py output.pdf             → built-in sample document → output.pdf
+    python demo.py input.xml output.pdf   → your XML document → output.pdf
 
 Docker (from the repo root):
     docker build -f python/Dockerfile -t lpdf-python-demo .
-    docker run --rm lpdf-python-demo
-    docker run --rm -v ./my.xml:/data/input.xml:ro lpdf-python-demo /data/input.xml /examples/result.pdf
+    docker run --rm -v ./out:/out lpdf-python-demo /out/output.pdf
+    docker run --rm -v ./my.xml:/data/input.xml:ro -v ./out:/out lpdf-python-demo /data/input.xml /out/result.pdf
 """
 
 import sys
@@ -27,11 +26,6 @@ from lpdf import (
     TextAttr,
     SpanAttr,
 )
-
-# Arg contract:
-#   python demo.py                      → L builder → ../examples/output.pdf
-#   python demo.py output.pdf            → L builder → output.pdf
-#   python demo.py input.xml output.pdf  → render XML → output.pdf
 
 if len(sys.argv) > 2:
     output_path = Path(sys.argv[2])
@@ -73,8 +67,8 @@ else:
 
                     L.text(NoAttr, [
                         "Pass ",
-                        L.span(SpanAttr(bold=True), ["path/to/doc.xml"]),
-                        " as the first argument to render your own XML document.",
+                        L.span(SpanAttr(bold=True), ["path/to/doc.xml path/to/result.pdf"]),
+                        " as arguments to render your own XML document.",
                     ]),
                 ]),
             ]),

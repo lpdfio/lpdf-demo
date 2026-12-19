@@ -3,17 +3,16 @@
 /**
  * lpdf-php-demo
  *
- * Install and run:
+ * Install and run, from php/:
  *   composer install
- *   php demo.php [input.xml] [output.pdf]
- *
- * Defaults: built-in sample document → ../examples/output.pdf
- *   Pass an XML path to render your own document instead.
+ *   php demo.php                        → built-in sample document → ../examples/output.pdf
+ *   php demo.php output.pdf             → built-in sample document → output.pdf
+ *   php demo.php input.xml output.pdf   → your XML document → output.pdf
  *
  * Docker (from the repo root):
  *   docker build -f php/Dockerfile -t lpdf-php-demo .
- *   docker run --rm lpdf-php-demo
- *   docker run --rm -v ./my.xml:/data/input.xml:ro lpdf-php-demo /data/input.xml /examples/result.pdf
+ *   docker run --rm -v ./out:/out lpdf-php-demo /out/output.pdf
+ *   docker run --rm -v ./my.xml:/data/input.xml:ro -v ./out:/out lpdf-php-demo /data/input.xml /out/result.pdf
  */
 
 declare(strict_types=1);
@@ -27,11 +26,6 @@ use Lpdf\Layout\ColumnAttr;
 use Lpdf\Layout\SpanAttr;
 use Lpdf\Layout\TextAttr;
 use const Lpdf\NoAttr;
-
-// Arg contract:
-//   php demo.php                      → L builder → ../examples/output.pdf
-//   php demo.php output.pdf            → L builder → output.pdf
-//   php demo.php input.xml output.pdf  → render XML → output.pdf
 
 if (isset($argv[2])) {
     $outputPath = $argv[2];
@@ -67,8 +61,8 @@ if (isset($argv[2])) {
 
                     L::text(NoAttr, [
                         'Pass ',
-                        L::span(new SpanAttr(bold: true), ['path/to/doc.xml']),
-                        ' as the first argument to render your own XML document.',
+                        L::span(new SpanAttr(bold: true), ['path/to/doc.xml path/to/result.pdf']),
+                        ' as arguments to render your own XML document.',
                     ]),
                 ]),
             ]),

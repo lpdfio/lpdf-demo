@@ -2,15 +2,14 @@
 //
 // Build and run, from java/:
 //   mvn package
-//   java -jar target/lpdf-java-demo.jar [input.xml] [output.pdf]
-//
-// Defaults: built-in sample document → ../examples/output.pdf
-//   Pass an XML path to render your own document instead.
+//   java -jar target/lpdf-java-demo.jar                        → built-in sample document → ../examples/output.pdf
+//   java -jar target/lpdf-java-demo.jar output.pdf             → built-in sample document → output.pdf
+//   java -jar target/lpdf-java-demo.jar input.xml output.pdf   → your XML document → output.pdf
 //
 // Docker (from the repo root):
 //   docker build -f java/Dockerfile -t lpdf-java-demo .
-//   docker run --rm lpdf-java-demo
-//   docker run --rm -v ./my.xml:/data/input.xml:ro lpdf-java-demo /data/input.xml /examples/result.pdf
+//   docker run --rm -v ./out:/out lpdf-java-demo /out/output.pdf
+//   docker run --rm -v ./my.xml:/data/input.xml:ro -v ./out:/out lpdf-java-demo /data/input.xml /out/result.pdf
 
 import static io.lpdf.L.NoAttr;
 
@@ -30,10 +29,6 @@ import java.util.List;
 
 class Demo {
     public static void main(String[] args) throws IOException {
-        // Arg contract:
-        //   java -jar lpdf-java-demo.jar                      → L builder → ../examples/output.pdf
-        //   java -jar lpdf-java-demo.jar output.pdf            → L builder → output.pdf
-        //   java -jar lpdf-java-demo.jar input.xml output.pdf  → render XML → output.pdf
         // The default is from the current folder: java/ when run locally, /demo in the image.
         Path outputPath;
         if (args.length > 1) {
@@ -73,8 +68,8 @@ class Demo {
 
                             L.text(NoAttr, List.of(
                                 "Pass ",
-                                L.span(new SpanAttr().bold(true), List.of("path/to/doc.xml")),
-                                " as the first argument to render your own XML document."
+                                L.span(new SpanAttr().bold(true), List.of("path/to/doc.xml path/to/result.pdf")),
+                                " as arguments to render your own XML document."
                             ))
                         ))
                     ))
