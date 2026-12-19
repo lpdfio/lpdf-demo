@@ -11,10 +11,4 @@
     <PackageReference Include="Lpdfio.Lpdf" Version="0.39.0" />
   </ItemGroup>
 
-  <ItemGroup>
-    <None Update="invoice.xml">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-  </ItemGroup>
-
 </Project>
