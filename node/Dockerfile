@@ -10,7 +10,7 @@ COPY examples/ /examples/
 
 # Usage (from the repo root):
 #   docker build -f node/Dockerfile -t lpdf-node-demo .
-#   docker run --rm lpdf-node-demo
+#   docker run --rm -v ./out:/out lpdf-node-demo /out/output.pdf
 
 
 ENTRYPOINT ["node", "demo.js"]

@@ -10,7 +10,7 @@ COPY examples/ /examples/
 
 # Usage (from the repo root):
 #   docker build -f python/Dockerfile -t lpdf-python-demo .
-#   docker run --rm lpdf-python-demo
+#   docker run --rm -v ./out:/out lpdf-python-demo /out/output.pdf
 
 
 ENTRYPOINT ["python", "demo.py"]

@@ -19,7 +19,7 @@ COPY examples/ /examples/
 
 # Usage (from the repo root):
 #   docker build -f php/Dockerfile -t lpdf-php-demo .
-#   docker run --rm lpdf-php-demo
+#   docker run --rm -v ./out:/out lpdf-php-demo /out/output.pdf
 
 
 ENTRYPOINT ["php", "demo.php"]
