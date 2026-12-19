@@ -1,8 +1,12 @@
 FROM php:8.3-cli
 
-# Install wasmtime — required by the lpdfio/lpdf package to run the WASI binary
+# Install wasmtime — required by the lpdfio/lpdf package to run the WASI binary.
+# The version is fixed: without one, the install script asks the GitHub API for
+# the latest release, and the build fails when GitHub refuses that call.
+ARG WASMTIME_VERSION=v48.0.2
+
 RUN apt-get update && apt-get install -y --no-install-recommends curl xz-utils unzip \
-    && curl -sSf https://wasmtime.dev/install.sh | bash \
+    && curl -sSf https://wasmtime.dev/install.sh | bash -s -- --version "$WASMTIME_VERSION" \
     && mv /root/.wasmtime/bin/wasmtime /usr/local/bin/wasmtime \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
 
